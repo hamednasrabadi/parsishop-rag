@@ -1,0 +1,8 @@
+# ParsiShop-RAG v0 — install with:  pip install -r requirements.txt
+sentence-transformers   # makes the multilingual-e5 embeddings
+chromadb                # local vector database (stores the embeddings)
+hazm                    # Persian text normalization
+pandas                  # load and clean the reviews dataset
+openai                  # call Gemini via the OpenAI-compatible API (same as your chatbot)
+gradio                  # the chat UI + free deployment to Hugging Face Spaces
+python-dotenv           # load API keys from your .env file

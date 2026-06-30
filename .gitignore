@@ -1,0 +1,16 @@
+# Secrets — NEVER commit
+.env
+
+# Python virtual environment & caches (huge / machine-specific)
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Data & generated artifacts (large / regenerable, not source code)
+archive/
+data/
+chroma_db/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
