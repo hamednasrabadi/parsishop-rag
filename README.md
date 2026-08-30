@@ -4,8 +4,12 @@ Multilingual (Persian + English) Retrieval-Augmented Generation over real Digika
 product reviews. Ask a question about a product → the system finds the most relevant
 reviews → an LLM answers, grounded in those reviews.
 
-This is **Project 1** of a 12-week AI-engineering portfolio. Goal of v0: ship an
-*ugly but live* system that actually works, then improve it.
+Persian is a hard retrieval target: ZWNJ spacing, Arabic-vs-Persian character variants,
+and rich inflection all degrade naive search silently. This project takes that problem
+seriously and documents the choices it makes about it.
+
+> **Status:** v0 - the pipeline works end to end on a 5k-review sample. Scaling to the
+> full ~100k corpus and publishing retrieval evaluations are the active next steps.
 
 ## How it works
 1. **Embed** (`embed.py`) — clean each Persian review with hazm, embed it with
@@ -53,7 +57,14 @@ The reviews are **not** in this repo (large, third-party, regenerable). Download
 - [ ] Scaled to ~100k reviews (`embed.py` overnight)
 - [ ] Live on a Hugging Face Space
 
-## Temporary scaffolding (v0 only)
-- Generation is single-provider for now (a multi-provider fallback router comes later).
-- Retrieval is simple (hybrid BM25 + dense + reranking comes later).
-- No quality evals yet.
+## Known limitations
+
+Stated plainly, because a retrieval system you cannot measure is a retrieval system you
+cannot trust:
+
+- **No quality evaluation yet.** There is no labelled question set, so no hit-rate or MRR
+  number exists. Building a hand-labelled Persian/English golden set is the next
+  milestone, ahead of any further feature work.
+- **Dense retrieval only.** No BM25 lexical channel and no reranking, so rare tokens and
+  exact model names retrieve worse than they should.
+- **Single generation provider.** No fallback if Groq is unavailable.
